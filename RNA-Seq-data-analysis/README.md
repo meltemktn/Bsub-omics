@@ -4,7 +4,7 @@ Here I attempt to demonstrate the steps to analyze transcriptomic data, from dow
 
 ### The data
 
-In 2019/2020, our group has had the transcriptomes of _B. subtilis_ PY79 (lab-adapted; e.g.: The strain utilized in our lab for many years) and its bacilysin non-producer derivative OGU1 sequenced as a follow up to previous proteomic studies ([Ertekin et al., 2020](https://pubmed.ncbi.nlm.nih.gov/31989543/)). Samples were obtained from the 16 hour cultures of PY79 and OGU1, followed by their paired end sequencing on an Illumina HiSeq 4000 platform. Subsequent data analysis corroborated previous results, pointing to significant changes in genes particularly related to sporulation and germination. Raw reads are available with the project ID [PRJNA655951](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA655951) on NCBI/ENA/DDBJ.
+In 2019/2020, our group has had the transcriptomes of _B. subtilis_ PY79 (lab-adapted; e.g.: The strain utilized in our lab for many years) and its bacilysin non-producer derivative OGU1 sequenced as a follow up to previous proteomic studies ([Ertekin et al., 2020](https://pubmed.ncbi.nlm.nih.gov/31989543/)). Samples were obtained from the 16 hour cultures of PY79 and OGU1, followed by their paired end sequencing on an Illumina HiSeq 4000 platform. Subsequent data analysis corroborated previous results, pointing to significant changes in the expression of genes particularly related to sporulation and germination. Raw reads are available with the project ID [PRJNA655951](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA655951) on NCBI/ENA/DDBJ.
 
 ### Downloading the reads
 
