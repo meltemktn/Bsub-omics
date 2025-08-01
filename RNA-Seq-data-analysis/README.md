@@ -8,7 +8,7 @@ In 2019/2020, our group has had the transcriptomes of _B. subtilis_ PY79 (lab-ad
 
 ### Downloading the reads
 
-I downloaded all reads from ENA, where a shell script to run locally is promptly downloaded. The script looks like this: 
+I downloaded all reads from ENA, from which a shell script to run locally is promptly downloaded. The script looks like this: 
 
 <img width="604" height="59" alt="Ekran Resmi 2025-08-01 21 05 03" src="https://github.com/user-attachments/assets/e824760f-338e-44bf-805e-f03a8ef0337f" />
 
