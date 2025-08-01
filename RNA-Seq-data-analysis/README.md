@@ -13,3 +13,14 @@ I downloaded all reads from ENA, where a shell script to run locally is promptly
 <img width="604" height="59" alt="Ekran Resmi 2025-08-01 21 05 03" src="https://github.com/user-attachments/assets/e824760f-338e-44bf-805e-f03a8ef0337f" />
 
 
+
+
+
+To make the script executable by the user:
+
+`chmod u+x ena-file-download-read_run-PRJNA655951-fastq_ftp-20250801-1536.sh`
+
+Running the script in the directory it's in:
+
+`./ena-file-download-read_run-PRJNA655951-fastq_ftp-20250801-1536.sh`
+
