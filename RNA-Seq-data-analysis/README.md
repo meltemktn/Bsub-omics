@@ -1,6 +1,6 @@
 ## RNA-Seq Data Analysis
 
-Here I attempt to demonstrate the steps to analyze transcriptomic data, from downloading the raw reads to the identification of differentially expressed genes to functional enrichment analysis.
+Here I attempt to demonstrate the steps to analyze transcriptomic data, from downloading the raw reads to the identification of differentially expressed genes to functional enrichment analysis. These can be easily performed using a Snakemake/nf-core workflow, but since the number of samples is very small, running the analysis should not take long under normal circumstances. Moreover, a thorough description of all the steps is intended. 
 
 ### The data
 
@@ -16,11 +16,27 @@ I downloaded all reads from ENA, where a shell script to run locally is promptly
 
 
 
-To make the script executable by the user:
+
+* Creating a directory to add the files:
+
+`mkdir rawreads_py79_ogu1`
+
+* To make the script executable by the user:
 
 `chmod u+x ena-file-download-read_run-PRJNA655951-fastq_ftp-20250801-1536.sh`
 
-Running the script in the directory it's in:
+* Running the script in the directory it's in:
 
 `./ena-file-download-read_run-PRJNA655951-fastq_ftp-20250801-1536.sh`
+
+
+
+
+
+
+### Quality control
+
+Now that we have the reads, we can check for the quality of the reads to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v.
+
+
 
