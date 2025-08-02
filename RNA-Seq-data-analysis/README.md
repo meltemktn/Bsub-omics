@@ -31,12 +31,12 @@ I downloaded all reads from ENA, from which a shell script to run locally is pro
 
 
 
-
+The run ID **SRR12414213** is for OGU1 reads, while **SRR12414214** is for PY79. **_1** and **_2** are for forward and reverse reads for each sample. I changed the filenames to **OGU1_1/OGU1_2** and **PY79_1/PY79_2** for convenience.
 
 
 ### Quality control
 
-Now that we have the reads, we can check for the quality of the reads to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v.
+Now that we have the reads, we can check for the quality of the reads to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v. within a Conda v.. environment. 
 
 
 
