@@ -36,7 +36,7 @@ The run ID **SRR12414213** is for OGU1 reads, while **SRR12414214** is for PY79.
 
 ### Quality control
 
-Now that we have the reads, we can check for the quality of the reads to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v. within a Conda v. 25.5.1 environment. 
+Now that we have the reads, we can check for the quality of the reads to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v. 0.12.1 within a Conda v. 25.5.1 environment. 
 
 
 
