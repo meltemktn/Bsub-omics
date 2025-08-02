@@ -6,9 +6,9 @@ Here I attempt to demonstrate the steps to analyze transcriptomic data, from dow
 
 In 2019/2020, our group has had the transcriptomes of _B. subtilis_ PY79 (lab-adapted; e.g.: The strain utilized in our lab for many years) and its bacilysin non-producer derivative OGU1 sequenced as a follow up to previous proteomic studies ([Ertekin et al., 2020](https://pubmed.ncbi.nlm.nih.gov/31989543/)). Samples were obtained from the 16 hour cultures of PY79 and OGU1, followed by their paired end sequencing on an Illumina HiSeq 4000 platform. Subsequent data analysis corroborated previous results, pointing to significant changes in the expression of genes particularly related to sporulation and germination. Raw reads are available with the project ID [PRJNA655951](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA655951) on NCBI/ENA/DDBJ.
 
-### Downloading the reads
+### Downloading the raw reads
 
-I downloaded all reads from ENA, from which a shell script to run locally is promptly downloaded. The script looks like this: 
+I downloaded all raw reads from ENA, from which a shell script to run locally is promptly downloaded. The script looks like this: 
 
 <img width="604" height="59" alt="Ekran Resmi 2025-08-01 21 05 03" src="https://github.com/user-attachments/assets/e824760f-338e-44bf-805e-f03a8ef0337f" />
 
@@ -36,7 +36,7 @@ The run ID **SRR12414213** is for OGU1 reads, while **SRR12414214** is for PY79.
 
 ### Quality control
 
-Now that we have the reads, we can check for the quality of the reads to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v. 0.12.1 within a Conda v. 25.5.1 environment. 
+Now that we have the raw reads, we can check for their quality to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v. 0.12.1 within a Conda v. 25.5.1 environment. 
 
 
 
