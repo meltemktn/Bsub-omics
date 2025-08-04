@@ -19,7 +19,7 @@ I downloaded all raw reads from ENA, from which a shell script to run locally is
 
 * Creating a directory to add the files:
 
-`mkdir rawreads_py79_ogu1`
+`mkdir raw_reads_py79_ogu1`
 
 * To make the script executable by the user:
 
@@ -57,4 +57,21 @@ I had to gunzip the read files for an efficient alignment, so I used the followi
 
 `STAR --genomeDir ./py79  --readFilesIn OGU1_1.fastq  OGU1_2.fastq --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf  --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
 
-The `alignIntronMax` parameter was set to 1 as suggested by Alex Dobin for bacterial genomes.
+The `alignIntronMax` parameter was set to 1 as suggested by Alex Dobin in [this thread](https://groups.google.com/g/rna-star/c/UhKoLcWr4TA?pli=1) for bacterial genomes.
+
+
+
+
+To create sorted BAM files directly from SAM files (as described by [Dave Tang](https://davetang.org/wiki/tiki-index.php?page=SAMTools#Converting_a_SAM_file_to_a_BAM_file): 
+
+
+
+
+
+`samtools view -bS PY79.out.sam | samtools sort -o PY79.bam`
+
+
+
+
+`samtools view -bS OGU1.out.sam | samtools sort -o OGU1.bam`
+
