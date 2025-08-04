@@ -39,4 +39,22 @@ The run ID **SRR12414213** is for OGU1 reads, while **SRR12414214** is for PY79.
 Now that we have the raw reads, we can check for their quality to see if there are any errors introduced. These may be due to technical limitations of each sequencing platform, mishandling of the samples or the presence of adapter sequences. To do so, I used FastQC v. 0.12.1 within a Conda v. 25.5.1 environment. 
 
 
+## Mapping the reads
 
+I mapped the reads to _B. subtilis_ PY79 genome, using STAR v. 2.7.11. The genome and annotation files were downloaded from NCBI into a directory named `py79`. The genome index was created as follows: 
+
+`STAR --runMode genomeGenerate --runThreadN 8 --genomeDir . --genomeFastaFiles ./py79.fna --genomeSAindexNbases 9`
+
+I had to gunzip the read files for an efficient alignment, so I used the following commands for PY79 and OGU1:
+
+**PY79**
+
+
+`STAR --genomeDir ./py79 --readFilesIn PY79_1.fastq PY79_2.fastq --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
+
+**OGU1**
+
+
+`STAR --genomeDir ./py79  --readFilesIn OGU1_1.fastq  OGU1_2.fastq --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf  --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
+
+The `alignIntronMax` parameter was set to 1 as suggested by Alex Dobin for bacterial genomes.
