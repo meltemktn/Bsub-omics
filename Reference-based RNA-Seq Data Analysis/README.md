@@ -4,7 +4,7 @@ Here I attempt to demonstrate the steps to analyze transcriptomic data, from dow
 
 ### The data
 
-In 2018, our group has had the transcriptomes of _B. subtilis_ PY79 (lab-adapted; e.g.: The strain utilized in our lab for many years) and its bacilysin non-producer derivative OGU1 sequenced as a follow up to previous proteomic studies. The collection of results were can be found in this paper: [Ertekin et al., 2020](https://pubmed.ncbi.nlm.nih.gov/31989543/). 
+In 2018, our group has had the transcriptomes of _B. subtilis_ PY79 (lab-adapted; e.g.: The strain utilized in our lab for many years) and its bacilysin non-producer derivative OGU1 sequenced as a follow up to previous proteomic studies. The collection of results can be found in this paper: [Ertekin et al., 2020](https://pubmed.ncbi.nlm.nih.gov/31989543/). 
 
 
 
