@@ -88,4 +88,6 @@ To check for the mapping quality, I used a few tools from the [RSeQC package v.5
 * Gene Body Coverage to check for the uniformity of reads across the gene body
 * Read Distribution to determine where the reads mapped to in the genome
 
+I compiled the log files from STAR for each sample to evaluate potential contamination and the percentage of uniquely mapped reads, using MultiQC v. 1.30.
+
 
