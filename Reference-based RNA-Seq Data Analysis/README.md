@@ -82,7 +82,7 @@ To create sorted BAM files directly from SAM files (as described by [Dave Tang](
 
 ### Inspecting the mapping results
 
-To check for the mapping quality, I used a few tools from the [RSeQC package v. 5.0.1](https://rseqc.sourceforge.net): 
+To check the mapping quality of each sample, I used a few tools from the [RSeQC package v. 5.0.1](https://rseqc.sourceforge.net): 
 
 * Infer Experiment to assess strandedness
 * Gene Body Coverage to check for the uniformity of reads across the gene body
