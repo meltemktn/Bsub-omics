@@ -66,7 +66,7 @@ The `alignIntronMax` parameter was set to 1 as suggested by Alex Dobin in [this 
 
 
 
-To create sorted BAM files directly from SAM files (as described by [Dave Tang](https://davetang.org/wiki/tiki-index.php?page=SAMTools#Converting_a_SAM_file_to_a_BAM_file): 
+To create sorted BAM files directly from SAM files (as described by [Dave Tang](https://davetang.org/wiki/tiki-index.php?page=SAMTools#Converting_a_SAM_file_to_a_BAM_file)): 
 
 
 
