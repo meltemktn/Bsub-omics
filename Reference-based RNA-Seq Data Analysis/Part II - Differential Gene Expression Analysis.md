@@ -15,6 +15,6 @@ Here's what the first few lines of  _B. subtilis_ PY79 GTF file look like:
 
 The commands I used to count the reads per gene for each sample are as follows: 
 
-* For **PY79**:`featureCounts -s 2 -t gene -g gene_id -p  -a ./py79/py79.gtf -o PY79_counts.tsv ./alignments/PY79.bam`
+* For **PY79**: `featureCounts -s 2 -t gene -g gene_id -p  -a ./py79/py79.gtf -o PY79_counts.tsv ./alignments/PY79.bam`
 
 * For **OGU1**: `featureCounts -s 2 -t gene -g gene_id -p  -a ./py79/py79.gtf -o OGU1_counts.tsv ./alignments/OGU1.bam`
