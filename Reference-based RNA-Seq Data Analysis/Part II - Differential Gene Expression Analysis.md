@@ -4,6 +4,17 @@ Now that we're done with alignment, sorting the BAM files and inspecting the map
 
 To count the number of reads mapping to each gene, I downloaded the GTF file of PY79 from NCBI, since _B. subtilis_ PY79 is our control group unlike _B. subtilis_ 168, whose genome vastly differs from the former.
 
-The commands I used for each sample are as follows: 
+Here's what the first few lines of  _B. subtilis_ PY79 GTF file look like:
 
-''
+<img width="2876" height="292" alt="image" src="https://github.com/user-attachments/assets/09faf56a-6cf4-4e0b-aad2-edec79c6a357" />
+
+
+
+
+
+
+The commands I used to count the reads per gene for each sample are as follows: 
+
+* For **PY79**:`featureCounts -s 2 -t gene -g gene_id -p  -a ./py79/py79.gtf -o PY79_counts.tsv ./alignments/PY79.bam`
+
+* For **OGU1**: `featureCounts -s 2 -t gene -g gene_id -p  -a ./py79/py79.gtf -o OGU1_counts.tsv ./alignments/OGU1.bam`
