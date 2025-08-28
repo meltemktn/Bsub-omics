@@ -9,7 +9,7 @@ These can be easily performed using a Snakemake/nf-core workflow, but since the 
 Moreover, a thorough description of all the steps is intended. 
 
 
-Please keep in mind that this analysis is performed for exploratory purposes due to the lack of replicates for each sample. Under optimal conditions, biological replicates should be included for a more thorough investigation but this may not always be the case due to the cost of sequencing technologies and limited budgets. 
+Please keep in mind that this analysis is performed for exploratory purposes only due to the lack of replicates for each sample. Under optimal conditions, biological replicates should be included for a more thorough investigation but this may not always be the case due to the cost of sequencing technologies and limited budgets. 
 
 
 
