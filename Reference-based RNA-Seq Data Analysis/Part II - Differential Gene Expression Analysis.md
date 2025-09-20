@@ -1,10 +1,10 @@
 ## Part II: Differential gene expression analysis 
 
-Now that we're done with alignment, sorting the BAM files and inspecting the mapping results, we need to quantify the number of reads mapping to each gene. To do so, I used featureCounts. I also used htseq-count for this task, but it yielded lower counts as it was too strict.
+Now that we're done with the alignment, sorting the BAM files and inspecting the mapping results, we need to quantify the number of reads mapping to each gene. To do so, I used featureCounts. I also used htseq-count for this task, but it yielded lower counts as it was too strict.
 
 To count the number of reads mapping to each gene, I downloaded the GTF file of PY79 from NCBI, since _B. subtilis_ PY79 is our control group unlike _B. subtilis_ 168, whose genome vastly differs from the former. For a comprehensive review of each genome, please read this paper by [Zeigler et al., 2008](https://pubmed.ncbi.nlm.nih.gov/18723616/).
 
-After some data modifications, I used [edgeR v. 4.7.3](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) for the identification of differentially expressed genes. The advantage of edgeR over other tools such as DESeq2 or Limma is that although its normalization method differs, it allows for the analysis of samples with no replicates via a general linear model (GLM) or exact test approach under suboptimal conditions, like our case.   
+After some data modifications, I used [edgeR v. 4.7.3](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) for the identification of differentially expressed genes. The advantage of edgeR over other tools such as DESeq2 or Limma is that although its normalization method differs, it allows for the analysis of samples with no replicates via a general linear model (GLM) or the exact test approach under suboptimal conditions, like our case. Since we're comparing two samples (OGU1 vs PY79; bacilysin non-producer vs. parental strain), I saw the exact test as a better fit for pairwise comparisons.   
 
 For now, let's begin with reshaping our text data.
 
