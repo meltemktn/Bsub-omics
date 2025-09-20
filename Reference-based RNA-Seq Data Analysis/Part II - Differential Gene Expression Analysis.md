@@ -4,10 +4,9 @@ Now that we're done with alignment, sorting the BAM files and inspecting the map
 
 To count the number of reads mapping to each gene, I downloaded the GTF file of PY79 from NCBI, since _B. subtilis_ PY79 is our control group unlike _B. subtilis_ 168, whose genome vastly differs from the former. For a comprehensive review of each genome, please read this paper by [Zeigler et al., 2008](https://pubmed.ncbi.nlm.nih.gov/18723616/).
 
+After some data modifications, I used [edgeR v. 4.7.3](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) for the identification of differentially expressed genes. The advantage of edgeR over other tools such as DESeq2 or Limma is that although its normalization method differs, it allows for the analysis of samples with no replicates via a general linear model (GLM) or exact test approach under suboptimal conditions, like our case.   
 
-
-
-
+For now, let's begin with reshaping our text data.
 
 
 
@@ -41,9 +40,9 @@ Here's a description of all the options used:
 *  `./alignments/PY79.bam` alignment file directory 
 
 
-### Data pre-processing
+### Data pre-processing 
 
-After getting the read counts for each sample, I had to handle the output files so that I could get the data for differentially expressed protein coding genes. I had to edit the PY79 GTF file as well. 
+After getting the read counts for each sample, I had to handle the output files so that I could get the data for differentially expressed protein coding genes. I had to edit the PY79 GTF file, as well. Below is how I exploited the annotation file.
 
 I used functions from the **dplyr**, **tidyr** and **stringr** libraries for text-based manipulations. 
 
@@ -104,3 +103,8 @@ protein_coding<-protein_coding%>%mutate(gene_id=str_extract(Attribute,  'gene_id
                                         )%>%subset(is.na(gene_name)==0)%>%subset(!grepl("rrf",gene_name))
 
 ``` 
+
+### Read counts 
+
+
+
