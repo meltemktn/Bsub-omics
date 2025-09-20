@@ -40,6 +40,8 @@ Here's a description of all the options used:
 *  `./alignments/PY79.bam` alignment file directory 
 
 
+
+
 ### Data pre-processing 
 
 After getting the read counts for each sample, I had to handle the output files so that I could get the data for differentially expressed protein coding genes. I had to edit the PY79 GTF file, as well. Below is how I exploited the annotation file.
@@ -102,7 +104,10 @@ protein_coding<-protein_coding%>%mutate(gene_id=str_extract(Attribute,  'gene_id
                                                                                                     gene_name = str_replace_all(gene_name, 'gene\\s+', '') 
                                         )%>%subset(is.na(gene_name)==0)%>%subset(!grepl("rrf",gene_name))
 
-``` 
+```
+
+
+
 
 ### Read counts 
 
