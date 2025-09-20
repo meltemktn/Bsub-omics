@@ -53,6 +53,10 @@ library("edgeR")
 library("dplyr")
 library("tidyr")
 library("stringr")
+
+# Libraries for visualization and functional enrichment analyses
+
+
 library("pheatmap")
 library("RColorBrewer")
 library("STRINGdb")
