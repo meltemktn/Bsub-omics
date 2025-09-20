@@ -47,7 +47,7 @@ After getting the read counts for each sample, I had to handle the output files 
 
 I used functions from the **dplyr**, **tidyr** and **stringr** libraries for text-based manipulations. 
 
-The full script can be found [here](google.com): 
+The full script can be found [here](https://github.com/meltemktn/Bsub-omics/tree/63bca5ffd0cc4824ee534c65d30e50fe0bef837f/Reference-based%20RNA-Seq%20Data%20Analysis/Scripts): 
 
 ```R
 
