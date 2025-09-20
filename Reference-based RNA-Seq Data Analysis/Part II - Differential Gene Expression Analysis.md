@@ -6,7 +6,7 @@ To count the number of reads mapping to each gene, I downloaded the GTF file of 
 
 After some data modifications, I used [edgeR v. 4.7.3](https://www.bioconductor.org/packages/devel/bioc/vignettes/edgeR/inst/doc/edgeRUsersGuide.pdf) for the identification of differentially expressed genes. The advantage of edgeR over other tools such as DESeq2 or Limma is that although its normalization method differs, it allows for the analysis of samples with no replicates via a general linear model (GLM) or the exact test approach under suboptimal conditions, like our case. Since we're comparing two samples (OGU1 vs PY79; bacilysin non-producer vs. parental strain), I saw the exact test as a better fit for pairwise comparisons.   
 
-For now, let's begin with reshaping our text data.
+For now, let's begin with counting the reads for each sample and reshaping our text data.
 
 
 
