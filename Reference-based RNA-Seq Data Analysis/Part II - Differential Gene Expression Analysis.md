@@ -43,7 +43,11 @@ Here's a description of all the options used:
 
 ### Data pre-processing
 
-After getting the read counts for each sample, I had to handle the output files so that I could get the dsta for differentially expressed protein coding genes. I had to edit the PY79 GTF file as well. The full script can be found [here](google.com): 
+After getting the read counts for each sample, I had to handle the output files so that I could get the dsta for differentially expressed protein coding genes. I had to edit the PY79 GTF file as well. 
+
+I used functions from the **dplyr**, **tidyr** and **stringr** libraries for text-based manipulations. 
+
+The full script can be found [here](google.com): 
 
 ```R
 
