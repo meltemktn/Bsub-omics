@@ -39,3 +39,60 @@ Here's a description of all the options used:
 * `-a ./py79/py79.gtf` for the annotation file directory (PY79 GTF file)
 * `-o PY79_counts.tsv` output file name
 *  `./alignments/PY79.bam` alignment file directory 
+
+
+### Data pre-processing
+
+After getting the read counts for each sample, I had to handle the output files so that I could get the dsta for differentially expressed protein coding genes. I had to edit the PY79 GTF file as well. The full script can be found [here](google.com): 
+
+```R
+
+# Load the libraries 
+
+library("edgeR")
+library("dplyr")
+library("tidyr")
+library("stringr")
+library("pheatmap")
+library("RColorBrewer")
+library("STRINGdb")
+library("ggplot2")
+library("viridis")
+
+
+py79<-read.delim("PY79_counts.tsv",
+                 sep = "\t",
+                 header = T,
+                 skip=1)
+
+ogu1<-read.delim("OGU1_counts.tsv",
+                 sep = "\t",
+                 header = T,
+                 skip=1)
+
+# Load the GTF file for annotations
+
+annot<-read.delim("py79_new.gtf",
+                  sep="\t",
+                  col.names = c("Chromosome","Source","Feature",   # Manually define column names 
+                                "Start","End","Score",
+                                "Strand","Frame","Attribute"),
+                  skip=5) 
+
+
+# Filter the annotation data for protein coding genes first (gbkey); then add additional filters where necessary ("transcript_id unassigned_transcript")
+
+protein_coding<-annot%>%group_by(Chromosome)%>%distinct(Attribute)%>%subset(grepl("gbkey",Attribute))%>%subset(grepl("transcript_id unassigned_transcript",Attribute))
+
+
+
+# Filter the annotation data to extract gene and gene ID's
+# Remove gene ID's without any gene names 
+# Also remove rRNA encoding genes to focus on protein-coding genes only 
+
+protein_coding<-protein_coding%>%mutate(gene_id=str_extract(Attribute,  'gene_id\\s+[^;]+'),
+                                        gene_name=str_extract(Attribute, 'gene\\s+[^;]+'))%>%mutate(gene_id = str_replace_all(gene_id, 'gene_id\\s+', ''),  
+                                                                                                    gene_name = str_replace_all(gene_name, 'gene\\s+', '') 
+                                        )%>%subset(is.na(gene_name)==0)%>%subset(!grepl("rrf",gene_name))
+
+``` 
