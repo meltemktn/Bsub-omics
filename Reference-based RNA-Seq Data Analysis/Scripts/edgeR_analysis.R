@@ -79,7 +79,7 @@ all_counts<-data.frame(genes=py79$gene_name,PY79=py79$counts,OGU1=ogu1$counts)
 
 # Define groups
 
-group<-factor(c("OGU1","PY79"))
+group<-factor(c("PY79","OGU1"))
 
 # Create a DGEList object
 
