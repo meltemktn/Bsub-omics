@@ -34,7 +34,7 @@ Here's a description of all the options used:
 * `-s 2`  to describe the reversed strandedness
 * `-t gene` for feature type (*gene*)
 * `-g gene_id` for attribute/identifier type (*gene_id*) 
-* `-p` for paired-end reads' alignment
+* `-p` for the alignment of paired-end reads
 * `-a ./py79/py79.gtf` for the annotation file directory (PY79 GTF file)
 * `-o PY79_counts.tsv` output file name
 *  `./alignments/PY79.bam` alignment file directory 
