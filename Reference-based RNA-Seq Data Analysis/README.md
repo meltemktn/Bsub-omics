@@ -3,7 +3,7 @@
 Here I attempt to demonstrate the steps to analyze the transcriptomic data of _B. subtilis_ PY79 and its bacilysin non-producer derivative OGU1 from this paper [Ertekin et al. (2020)](https://pubmed.ncbi.nlm.nih.gov/31989543/), starting with downloading the raw reads, followed by identifying differentially expressed genes and functional enrichment analysis. 
 
 
-These can be easily performed using a Snakemake/nf-core workflow, but since the number of samples is very small, running the analysis should not take long under normal circumstances. 
+These can be easily performed using a Snakemake/nf-core workflow or even a Bash script (more on that later!), but since the number of samples is very small, running the analysis should not take long under normal circumstances. 
 
 
 Moreover, a thorough description of all the steps is intended. 
