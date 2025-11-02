@@ -107,21 +107,21 @@ bcv<- 0.1 # Selected because they're genetically identical except for the bac op
 et<-exactTest(dge,dispersion = bcv^2)
 
 
+# Define thresholds (optional)
+
+fdr<-0.005
+log2FC<-1
+pval<-0.05
+
 # Extract and filter the results
 
-dge_results<-topTags(et,n=Inf, p.value = 0.05,adjust.method = "fdr")$table%>%filter(abs(logFC)>=1)
+dge_results<-topTags(et,n=Inf, p.value = pval,sort.by = "none",adjust.method = "fdr")$table%>%filter(abs(logFC)>=log2FC)%>%filter(FDR<=fdr)%>%filter(PValue<=pval)
 
 write.csv(x = dge_results,"DEG_results.csv")
 
 
+
 # Create scatter plot (similar to MA plot)
-
-
-# Define thresholds (optional)
-
-fdr<-0.05
-log2FC<-1
-pval<-0.05
 
 
 
