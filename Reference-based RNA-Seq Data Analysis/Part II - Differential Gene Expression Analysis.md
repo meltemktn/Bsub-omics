@@ -111,5 +111,87 @@ protein_coding<-protein_coding%>%mutate(gene_id=str_extract(Attribute,  'gene_id
 
 ### Read counts 
 
+The read count file for each sample was edited to extract the counts per each protein coding gene. As the original counts data had a few genes duplicated with different counts (i.e., same gene having different read counts), they had to be aggregated: Gene names matching to those in the GTF file were extracted for each sample, followed by their pairing with corresponding read counts. 
+
+```R
+# Time to mutate the featureCounts data!
+
+# Since the original counts data had some genes duplicated with differing counts, their counts had to be aggregated
+
+# For PY79
+
+py79<-py79%>%merge(protein_coding,by.x = "Geneid",by.y = "gene_id",all.x=T)%>%drop_na()
+py79<-select(py79, -c(Attribute,Chromosome))
+py79<-select(py79,c("gene_name","..alignments.PY79.bam"))
+py79<-py79%>%group_by(gene_name)%>%summarize(counts=sum(..alignments.PY79.bam)) %>%ungroup()
 
 
+# For OGU1
+
+
+ogu1<-ogu1%>%merge(protein_coding,by.x = "Geneid",by.y = "gene_id",all.x=T)%>%drop_na()
+ogu1<-select(ogu1,-c(Attribute,Chromosome))
+ogu1<-select(ogu1,c("gene_name","..alignments.OGU1.bam"))
+ogu1<-ogu1%>%group_by(gene_name)%>%summarize(counts=sum(..alignments.OGU1.bam)) %>%ungroup()
+
+
+# Combine the counts into a single matrix 
+
+all_counts<-data.frame(genes=py79$gene_name,PY79=py79$counts,OGU1=ogu1$counts)
+
+```
+
+The final dataframe includes the gene names, and read counts of each gene for every sample. 
+
+
+
+
+
+
+### Differential gene expression analysis with edgeR using only two samples with no replicates
+
+Here comes the fun part: Identifying differentially expressed genes!
+
+```R
+# Define groups
+
+group<-factor(c("PY79","OGU1"))
+
+# Create a DGEList object
+
+dge<- DGEList(counts = all_counts,group = group,)
+
+
+# Filter out genes with low expression
+
+keep <- filterByExpr(dge)
+dge <- dge[keep, , keep.lib.sizes = TRUE]
+
+
+# Normalize the library size
+
+dge <- normLibSizes(dge,"RLE")
+
+
+# Select the dispersion value
+
+bcv<- 0.1 # Selected because they're genetically identical except for the bac operon
+
+
+# Do exact test
+
+et<-exactTest(dge,dispersion = bcv^2)
+
+
+# Define thresholds (optional)
+
+fdr<-0.005
+log2FC<-1
+pval<-0.05
+
+# Extract and filter the results
+
+dge_results<-topTags(et,n=Inf, p.value = pval,sort.by = "none",adjust.method = "fdr")$table%>%filter(abs(logFC)>=log2FC)%>%filter(FDR<=fdr)%>%filter(PValue<=pval)
+
+write.csv(x = dge_results,"DEG_results.csv")
+```
