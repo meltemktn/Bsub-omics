@@ -44,7 +44,7 @@ Here's a description of all the options used:
 
 ### Data pre-processing 
 
-After getting the read counts for each sample, I had to handle the output files so that I could get the data for differentially expressed protein coding genes. I had to edit the PY79 GTF file, as well. Below is how I exploited the annotation file.
+After getting the read counts for each sample, I had to handle the output files so that I could get the data for differentially expressed protein coding genes. I had to edit the PY79 GTF file, as well. Below is how I edited the annotation file.
 
 I used functions from the **dplyr**, **tidyr** and **stringr** libraries for text-based manipulations. 
 
