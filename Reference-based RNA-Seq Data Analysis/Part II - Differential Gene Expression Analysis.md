@@ -165,12 +165,12 @@ dge<- DGEList(counts = all_counts,group = group,)
 # Filter out genes with low expression
 
 keep <- filterByExpr(dge)
-dge <- dge[keep, , keep.lib.sizes = TRUE]
+dge <- dge[keep, , keep.lib.sizes = FALSE]
 
 
-# Normalize the library size
+# Normalize the counts
 
-dge <- normLibSizes(dge,"RLE")
+dge <- normLibSizes(dge,"TMM")
 
 
 # Select the dispersion value
