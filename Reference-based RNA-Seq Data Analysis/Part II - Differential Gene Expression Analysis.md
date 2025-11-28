@@ -165,7 +165,7 @@ dge<- DGEList(counts = all_counts,group = group,)
 # Filter out genes with low expression
 
 keep <- filterByExpr(dge)
-dge <- dge[keep, , keep.lib.sizes = FALSE]
+dge <- dge[keep, ,]
 
 
 # Normalize the counts
