@@ -127,10 +127,10 @@ write.csv(x = dge_results,"DEG_results.csv")
 
 # Create MA plot
 
-dge_plot<-plotMD(et,hl.col=c("firebrick","steelblue"))
+dge_plot<-plotMD(et,hl.col=c("firebrick","steelblue"),main = "MA Plot: logFC vs. logCPM (OGU1 vs PY79)",cex.main=1))
 abline(h = c(-log2FC,log2FC),col="grey",lty=2) #log2FC threshold (e.g.: abs(log2FC>=1))
 abline(h=0,col="black",lwd=2)
-title("MA Plot: logFC vs. logCPM (OGU1 vs PY79)")
+
 
 # Create histogram for p-value distributions
 
