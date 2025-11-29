@@ -150,7 +150,8 @@ The final dataframe includes the gene names, and read counts of each gene for ev
 
 ### Differential gene expression analysis with edgeR using only two samples with no replicates
 
-Here comes the fun part: Identifying differentially expressed genes!
+Here comes the fun part: Identifying differentially expressed genes! I first defined the groups/samples, then created a DGEList object from which I filtered genes with low expression. The read counts were TMM-normalized (For reference please see [here](https://davetang.github.io/muse/edger.html)),
+and the biological coefficient of variation (BCV) was defined as 0.1 for closely related samples. Finally, I applied the exact test and filtered the dataset for genes significantly differentially expressed (e.g.: absolute log2FC>=1, p-value <= 0.05 and FDR <=0.005).
 
 ```R
 # Define groups
