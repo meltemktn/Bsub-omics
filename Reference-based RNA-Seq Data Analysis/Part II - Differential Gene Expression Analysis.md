@@ -170,7 +170,7 @@ dge <- dge[keep, ,]
 
 # Normalize the counts
 
-dge <- normLibSizes(dge,"TMM")
+dge <- calcNormFactors(dge,"TMM")
 
 
 # Select the dispersion value
