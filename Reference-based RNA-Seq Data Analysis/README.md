@@ -19,3 +19,6 @@ The analysis consists of 4 parts, with hyperlinks to each section:
 * [Part II: Differential gene expression analysis](https://github.com/meltemktn/Bsub-omics/blob/main/Reference-based%20RNA-Seq%20Data%20Analysis/Part%20II%20-%20Differential%20Gene%20Expression%20Analysis.md)
 * [Part III: Visualizing differentially expressed genes]()
 * [Part IV: Functional enrichment analysis of differentially expressed genes]()
+
+
+Results can be viewed here: [Results](https://github.com/meltemktn/Bsub-omics/tree/main/Reference-based%20RNA-Seq%20Data%20Analysis/Results).
