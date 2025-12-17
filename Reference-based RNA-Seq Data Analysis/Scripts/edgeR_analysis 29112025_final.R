@@ -189,11 +189,11 @@ par(mfrow=c(1,1)) # Resetting the plot
 # Define up and down-regulated genes
 
 my_new_matrix<-my_new_matrix%>%
-  mutate(regulation=ifelse(my_new_matrix$logFC>=1,"Up","Down"))
+  mutate(Regulation=ifelse(my_new_matrix$logFC>=1,"Up","Down"))
 
 # Create the plot (Shoutout to BioStatSquid!)
 
-ggplot(my_new_matrix,aes(x=logFC,y=-log(PValue),col=regulation))+geom_point(size=1)+
+ggplot(my_new_matrix,aes(x=logFC,y=-log(PValue),col=Regulation))+geom_point(size=1)+
   geom_vline(xintercept = c(-1,1),col="gray",linetype="dashed")+ # Add x axis threshold
   geom_hline(yintercept = -log10(0.05),col="gray",linetype="dashed")+ # Add y axis threshold
   scale_color_manual(values=c("steelblue","firebrick3"), # Manually add colors
