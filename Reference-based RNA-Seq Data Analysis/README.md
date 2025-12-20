@@ -21,4 +21,4 @@ The analysis consists of 4 parts, with hyperlinks to each section:
 * [Part IV: Functional enrichment analysis of differentially expressed genes]()
 
 
-Results can be viewed here: [Results](https://github.com/meltemktn/Bsub-omics/tree/main/Reference-based%20RNA-Seq%20Data%20Analysis/Results).
+Results can be viewed here: [Results](https://github.com/meltemktn/Bsub-omics/tree/main/Results).
