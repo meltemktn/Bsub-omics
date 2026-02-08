@@ -7,7 +7,7 @@ Most of what I aim to achieve here is exploratory.
 
 ### Differential gene expression (DGE) analysis steps
 
-* Quality control (FastQC)
+* Quality control (FastQC + MultiQC)
 * Mapping/pseudoalignment (STAR/Kallisto)
 * Counting the reads (featureCounts/Kallisto)
 * DGE (edgeR)
