@@ -20,7 +20,7 @@ multiqc .
 
 transcripts=Bsub_168_transcripts.fa
 
-kallisto index -i bsub_168_transcripts.idx Bsub_168_transcripts.fa
+kallisto index -i bsub_168_transcripts.idx $transcripts
 
 py79_1=PY79_1.fastq.gz
 py79_2=PY79_2.fastq.gz
