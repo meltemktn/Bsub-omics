@@ -269,16 +269,58 @@ for(i in seq(1:4)){
 
 par(mfrow=c(1,1)) # Resetting the plot once again
 
-kegg_graph_plot<-barplot(kegg_pathway$number_of_genes,names=kegg_pathway$description[1:2],horiz = TRUE,col=c("magenta3","pink2","purple4"),xlim=c(0,300),main="KEGG Pathways",cex.names=1,font.lab=2,xlab="Number of genes",border = "black")
+# Create custom color palettes
 
-kegg_pathway_filtered<-kegg_pathway_filtered%>%filter(!grepl("Metabolic pathways",description))
+pinks<-colorRampPalette(c("pink","magenta","hotpink2","maroon3","lightpink"))
+my_pinks<-pinks(20)
 
-kegg_graph_filtered_plot<-barplot(kegg_pathway_filtered$number_of_genes,names=kegg_pathway_filtered$description[1:nrow(kegg_pathway_filtered)],col=viridis(20),ylim=c(0,150),main="KEGG Pathways",font.lab=1,,font=1,cex.names=0.5,ylab="Number of genes",border = "black",las=2)
+blues<-colorRampPalette(c("steelblue","lightblue","skyblue"))
+my_blues<-blues(20)
+
+oranges<-colorRampPalette(c("sienna2","tan1","lightsalmon"))
+my_oranges<-oranges(20)
+
+if (nrow(kegg_pathway>0)) {
+  kegg_pathway_filtered<- head(kegg_pathway,n = 10)
+  barplot(kegg_pathway_filtered$number_of_genes,names=kegg_pathway_filtered$description,
+          horiz=TRUE, col=viridis(nrow(kegg_pathway_filtered)),
+          cex.names=1, font.lab=2, xlab="Number of genes",border="black",las=2)
+} else {
+  print("No significant pathways found")
+}
+
+if (nrow(go_process)>0) {
+  go_process_filtered<-head(go_process, n=10)
+  go_process_filtered<-go_process%>%filter(!grepl("metabolic|catabolic|cellular process|biosynthetic process",description,ignore.case = TRUE))
+  go_process_filtered<-head(go_process_filtered,n =10)
+  barplot(go_process_filtered$number_of_genes, names=go_process_filtered$description,
+          horiz=TRUE,cex.names = 1,font.lab=2,xlab = "Number of genes",border = "black",col=my_pinks)
+} else {
+  print("No significant GO processes found")
+}
+
+if (nrow(go_function)>0){
+  go_function_filtered<-head(go_function, n=10)
+  barplot(go_function_filtered$number_of_genes, names=go_function_filtered$description,
+          horiz=TRUE,cex.names = 1,font.lab=2,xlab = "Number of genes",border = "black",col=my_blues)
+} else {
+  print("No significant GO functions found")
+}
 
 
-go_function_filtered_plot<-barplot(go_function_filtered$number_of_genes,names=go_function_filtered$description[1:nrow(go_function_filtered)],col=viridis(10),ylim=c(0,max(go_function_filtered$number_of_genes)+100),main="GO Functions",font.lab=1,font=1,cex.names=0.7,ylab="Number of genes",border = "black",las=2)
+if (nrow(go_component)>0){
+  go_component_filtered<-head(go_component, n=10)
+  barplot(go_component_filtered$number_of_genes, names=go_component_filtered$description,
+          horiz=TRUE,cex.names = 1,font.lab=2,xlab = "Number of genes",border = "black",col=my_oranges)
+} else {
+  print("No significant GO components found")
+}
 
-go_process_filtered<-go_process_filtered%>%filter(!grepl("metabolic",description))%>%filter(!grepl("catabolic",description))%>%filter(!grepl("Cellular process",description))%>%filter(!grepl("Metabolic process",description))%>%
-  filter(!grepl("Biosynthetic process",description)) # Had to eliminate more generic GO terms
 
-go_process_filtered_plot<-barplot(go_process_filtered$number_of_genes,names=unique(go_process_filtered$description[1:nrow(go_process_filtered)]),col=brewer.pal(50,"Set1"),ylim=c(0,max(go_process_filtered$number_of_genes)+100),main="GO Functions",font.lab=1,font=1,cex.names=0.7,ylab="Number of genes",border = "black",las=2)
+#kegg_graph_plot<-barplot(kegg_pathway$number_of_genes,names=kegg_pathway$description[1:2],horiz = TRUE,col=c("magenta3","pink2","purple4"),xlim=c(0,300),main="KEGG Pathways",cex.names=1,font.lab=2,xlab="Number of genes",border = "black")
+#kegg_graph_filtered_plot<-barplot(kegg_pathway_filtered$number_of_genes,names=kegg_pathway_filtered$description[1:nrow(kegg_pathway_filtered)],col=viridis(20),ylim=c(0,150),main="KEGG Pathways",font.lab=1,,font=1,cex.names=0.5,ylab="Number of genes",border = "black",las=2)
+#go_function_filtered_plot<-barplot(go_function_filtered$number_of_genes,names=go_function_filtered$description[1:nrow(go_function_filtered)],col=viridis(10),ylim=c(0,max(go_function_filtered$number_of_genes)+100),main="GO Functions",font.lab=1,font=1,cex.names=0.7,ylab="Number of genes",border = "black",las=2)
+#go_process_filtered_plot<-barplot(go_process_filtered$number_of_genes,names=unique(go_process_filtered$description[1:nrow(go_process_filtered)]),col=brewer.pal(50,"Set1"),ylim=c(0,max(go_process_filtered$number_of_genes)+100),main="GO Functions",font.lab=1,font=1,cex.names=0.7,ylab="Number of genes",border = "black",las=2)
+#go_process_filtered<-go_process_filtered%>%filter(!grepl("metabolic",description))%>%filter(!grepl("catabolic",description))%>%filter(!grepl("Cellular process",description))%>%filter(!grepl("Metabolic process",description))%>%
+#  filter(!grepl("Biosynthetic process",description)) # Had to eliminate more generic GO terms
+
