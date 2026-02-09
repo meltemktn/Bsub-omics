@@ -3,7 +3,7 @@
 Previously, I did a reference-based RNA-Seq data analysis on PY79 and OGU1, using the reference genome of *B. subtilis* PY79 (NCBI RefSeq Assembly ID: [GCF_000497485.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000497485.1/).  
 
 
-Here, I demonstrated the same analysis, except it's _de novo_.
+Here, I demonstrated the same analysis, except it's _de novo_. And with the transcriptome of a slightly different strain, _B. subtilis_ 168.
 
 Steps to follow: 
 
