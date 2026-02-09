@@ -1,5 +1,5 @@
 # _B. subtilis_ omics data analysis
-Here I try to showcase analysis of omics data obtained in our lab, using different libraries, tools and approaches. 
+Here I try to showcase an analysis of omics data obtained in our lab, using different libraries, tools and approaches. 
 
 
 Most of what I aim to achieve here is exploratory.
