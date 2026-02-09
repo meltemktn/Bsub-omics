@@ -12,3 +12,7 @@ Most of what I aim to achieve here is exploratory.
 * Counting the reads (featureCounts/Kallisto)
 * DGE (edgeR)
 * Functional enrichment analysis (STRING-DB) 
+
+
+
+Results for both method can be viewed/compared here: [Results](https://github.com/meltemktn/Bsub-omics/tree/main/Results).
