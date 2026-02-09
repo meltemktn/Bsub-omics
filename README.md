@@ -15,4 +15,4 @@ Most of what I aim to achieve here is exploratory.
 
 
 
-Results for both method can be viewed/compared here: [Results](https://github.com/meltemktn/Bsub-omics/tree/main/Results).
+Results for both method can be viewed/compared [here](https://github.com/meltemktn/Bsub-omics/tree/main/Results).
