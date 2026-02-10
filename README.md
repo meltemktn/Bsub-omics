@@ -10,8 +10,7 @@ Most of what I aim to achieve here is exploratory.
 * Quality control (FastQC + MultiQC)
 * Mapping/pseudoalignment (STAR/Kallisto)
 * Counting the reads (featureCounts/Kallisto)
-    * Importing transcript level estimates (tximport)
-* DGE (edgeR/NOISeq)
+* DGE (edgeR)
 * Functional enrichment analysis (STRING-DB) 
 
 
