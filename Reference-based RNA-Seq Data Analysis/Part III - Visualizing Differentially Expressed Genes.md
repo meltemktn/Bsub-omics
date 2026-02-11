@@ -95,7 +95,7 @@ my_heatmap<-pheatmap(top_100_matrix,color = custom_colors,fontsize_row=8,labels_
 
 ```
 
-The heatmap is available at the [Results]() folder.
+The heatmap is available at the [Results](https://github.com/meltemktn/Bsub-omics/tree/main/Results) folder.
 
 I made a volcano plot to further visualize the differences in gene expression:
 
