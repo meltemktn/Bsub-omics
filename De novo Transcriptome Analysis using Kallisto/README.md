@@ -8,7 +8,7 @@ Here, I demonstrated the same analysis, except it's _de novo_.
 Steps to follow: 
 
 - Download the raw reads for both samples
-- Create a CDNA GTF file from PY79 genome using **gffread**
+- Create a CDNA GTF file from the PY79 genome using **gffread**
 - QC of raw reads
 - Pseudoalignment with Kallisto
 - Annotation of count files of both samples
