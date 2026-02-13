@@ -18,6 +18,7 @@ conda install bioconda::fastqc
 conda install bioconda::multiqc
 conda install bioconda::kallisto
 conda install bioconda::gffread # To create cDNA GTF file from PY79 genome file
+conda install bioconda::samtools
 
 # Quick quality control 
 
@@ -42,7 +43,7 @@ samtools faidx py79_transcripts.fa
 
 # Define custom columns for "exons" in the final GTF file - bacteria usually do not have that structure 
 
-awk '{print $1 "\tCustom\texon\t1\t" $2 "\t.\t+\t.\tgene_id \"" $1 "\"; transcript_id \"" $1 "\";"}' py79_transcripts.fa.fai > py79_cdna.gtf
+awk '{print $1 "\tRefSeq\texon\t1\t" $2 "\t.\t+\t.\tgene_id \"" $1 "\"; transcript_id \"" $1 "\";"}' py79_transcripts.fa.fai > py79_cdna.gtf
 
 # Build a kallisto index and define files 
 
