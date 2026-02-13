@@ -1,4 +1,4 @@
-This directory includes: :
+This directory includes: 
 
 
 - A zsh shell script for pseudoalignment and quantification of transcript abundances in PY79 and OGU1
