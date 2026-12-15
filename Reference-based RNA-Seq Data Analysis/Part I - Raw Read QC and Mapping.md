@@ -49,17 +49,16 @@ I mapped the reads to _B. subtilis_ PY79 genome, using [STAR v. 2.7.11](https://
 
 `STAR --runMode genomeGenerate --runThreadN 8 --genomeDir . --genomeFastaFiles ./py79.fna --genomeSAindexNbases 9`
 
-I had to gunzip the read files for an efficient alignment, so I used the following commands for PY79 and OGU1:
 
 **PY79**
 
 
-`STAR --genomeDir ./py79 --readFilesIn PY79_1.fastq PY79_2.fastq --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
+`STAR --genomeDir ./py79 --readFilesIn PY79_1.fastq.gz PY79_2.fastq.gz --readFilesCommand zcat --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
 
 **OGU1**
 
 
-`STAR --genomeDir ./py79  --readFilesIn OGU1_1.fastq  OGU1_2.fastq --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf  --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
+`STAR --genomeDir ./py79  --readFilesIn OGU1_1.fastq.gz  OGU1_2.fastq.gz --readFilesCommand zcat --runThreadN 8 --alignIntronMax 1 --sjdbGTFfile ./py79/py79.gtf  --sjdbGTFfeatureExon gene --sjdbGTFtagExonParentGene gene`
 
 The `alignIntronMax` parameter was set to 1 as suggested by Alex Dobin in [this thread](https://groups.google.com/g/rna-star/c/UhKoLcWr4TA?pli=1) for bacterial genomes.
 
